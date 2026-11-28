@@ -2,7 +2,14 @@
 	import { getStats } from '../client/stats';
 	import type { AnyGame } from '../games';
 	import { periodKey, type Variant } from '../core/variants';
-	import { columnLabel, nextDailyText, t, variantColumn, variantLabel } from '../i18n/index.svelte';
+	import {
+		columnLabel,
+		nextDailyText,
+		sizeLabel,
+		t,
+		variantColumn,
+		variantLabel
+	} from '../i18n/index.svelte';
 
 	/**
 	 * Puzzle types as a size × difficulty table (one per rule set, e.g. Calcudoku in Sudoku; types
@@ -16,13 +23,12 @@
 	const modes = $derived([...new Set(regular.map((v) => v.mode ?? ''))]);
 	const columns = $derived([...new Set(regular.map(variantColumn))]);
 	const sizesOf = (mode: string) => [
-		...new Set(regular.filter((v) => (v.mode ?? '') === mode).map((v) => `${v.width}×${v.height}`))
+		...new Set(regular.filter((v) => (v.mode ?? '') === mode).map(sizeLabel))
 	];
 
 	function find(mode: string, size: string, column: string) {
 		return regular.find(
-			(v) =>
-				(v.mode ?? '') === mode && `${v.width}×${v.height}` === size && variantColumn(v) === column
+			(v) => (v.mode ?? '') === mode && sizeLabel(v) === size && variantColumn(v) === column
 		);
 	}
 
@@ -108,7 +114,7 @@
 					>
 						{t(`specialShort.${v.special}`)}
 						<span class="block text-xs text-stone-500 dark:text-stone-400"
-							>{v.width}×{v.height}{v.wrap ? ` ${t('wrap')}` : ''}
+							>{sizeLabel(v)}{v.wrap ? ` ${t('wrap')}` : ''}
 							{#if done}<span class="text-emerald-600 dark:text-emerald-400">{done}</span
 								>{/if}</span
 						>

@@ -19,6 +19,11 @@ export interface Variant {
 	 */
 	wrap?: boolean;
 	/**
+	 * What the size alone does not say, shown after it in the type's name and in the picker:
+	 * "★★" for a Stars board with two stars in every row, column and region.
+	 */
+	note?: string;
+	/**
 	 * Listed but not playable yet: the type keeps its place (puzzle IDs hold it), but has no
 	 * puzzles, no collection and no pinned generator, so its generator may still change.
 	 */

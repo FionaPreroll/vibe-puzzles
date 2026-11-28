@@ -164,7 +164,8 @@ test.describe('games', () => {
 		loop: () => positions.loop(),
 		pipes: () => positions.pipes(),
 		bridges: () => positions.bridges(),
-		pixels: () => positions.pixels()
+		pixels: () => positions.pixels(),
+		stars: () => positions.stars()
 	})) {
 		test(name, async ({ page }) => {
 			await open(page, position().path, { board: true, settings: GAME_SETTINGS });

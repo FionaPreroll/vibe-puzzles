@@ -141,7 +141,25 @@ const PINNED: Record<string, string> = {
 	'pixels 20n 1': 'a542c7ea2dd804b4',
 	'pixels 20h 1': '4d62577d887a855a',
 	'pixels 25n 1': '6881e40fd35b23de',
-	'pixels 25h 1': '4b290d921cdf8e68'
+	'pixels 25h 1': '4b290d921cdf8e68',
+	'stars 5n 1': '1913b28e559680e7',
+	'stars 5n 2': '56b8e51a4a60ab34',
+	'stars 5h 1': 'b3be681b5dbcc913',
+	'stars 5h 2': 'd26974e80c7a3b4a',
+	'stars 6n 1': 'c2a76b47097d79ca',
+	'stars 6n 2': '5c14d67329cc56cb',
+	'stars 6h 1': '898388809395d2a4',
+	'stars 6h 2': '5052234e4329bda5',
+	'stars 8n 1': 'bd3989ee0619bd71',
+	'stars 8n 2': 'cbe210cdb7b6251c',
+	'stars 8h 1': 'd3ff7a43de61981f',
+	'stars 8h 2': 'f866a438696bd95f',
+	'stars 10n 1': '205c0f4a39e9523d',
+	'stars 10n 2': '4a29bc3d16ce11e2',
+	'stars 10h 1': '69a247c082e3efdd',
+	'stars 10h 2': '8fbef750bea97a8f',
+	'stars 14n 1': '4d278824ac629eeb',
+	'stars 14h 1': 'df41d0965833e8f6'
 };
 
 const fingerprint = (puzzle: unknown) =>

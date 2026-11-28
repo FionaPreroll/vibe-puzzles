@@ -5,6 +5,7 @@ import { LOOP_SETTINGS } from '../games/loop/settings';
 import { PINWHEEL_SETTINGS } from '../games/pinwheel/settings';
 import { PIPES_SETTINGS } from '../games/pipes/settings';
 import { PIXELS_SETTINGS } from '../games/pixels/settings';
+import { STARS_SETTINGS } from '../games/stars/settings';
 import { SUDOKU_SETTINGS } from '../games/sudoku/settings';
 import { TETROID_SETTINGS } from '../games/tetroid/settings';
 import de from './de';
@@ -17,6 +18,7 @@ import {
 	setLocale,
 	settingHelp,
 	settingLabel,
+	sizeLabel,
 	t,
 	tList,
 	tSteps,
@@ -130,6 +132,9 @@ describe('labels', () => {
 		expect(variantLabel({ ...base, difficulty: 'easy', mode: 'calc' })).toBe('Calcudoku 6×6 Easy');
 		// Wrap takes the place of the difficulty.
 		expect(variantLabel({ ...base, difficulty: 'normal', wrap: true })).toBe('6×6 Wrap');
+		// A note says what the size does not, like the stars per row in Stars.
+		expect(variantLabel({ ...base, difficulty: 'normal', note: '★★' })).toBe('6×6 ★★ Normal');
+		expect(sizeLabel({ ...base, difficulty: 'normal', note: '★★' })).toBe('6×6 ★★');
 		expect(variantLabel({ ...base, difficulty: 'normal', special: 'daily' })).toBe(
 			t('special.daily')
 		);
@@ -154,7 +159,8 @@ describe('labels', () => {
 			loop: LOOP_SETTINGS,
 			pipes: PIPES_SETTINGS,
 			bridges: BRIDGES_SETTINGS,
-			pixels: PIXELS_SETTINGS
+			pixels: PIXELS_SETTINGS,
+			stars: STARS_SETTINGS
 		};
 		for (const [game, list] of Object.entries(lists)) {
 			for (const mode of game === 'sudoku' ? [undefined, 'calc'] : [undefined]) {

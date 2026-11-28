@@ -68,6 +68,10 @@ describe('variant lists', () => {
 			pixels: [
 				...['5n', '5h', '10n', '10h', '15n', '15h', '20n', '20h', '25n', '25h'],
 				...['daily', 'weekly', 'monthly']
+			],
+			stars: [
+				...['5n', '5h', '6n', '6h', '8n', '8h', '10n', '10h', '14n', '14h'],
+				...['daily', 'weekly', 'monthly']
 			]
 		});
 	});
@@ -90,7 +94,8 @@ describe('variant lists', () => {
 			// Wrap is a rule of its own, like a mode: the weekly and monthly have it.
 			pipes: ['10n', '15w', '25w'],
 			bridges: ['10n', '15h', '25h'],
-			pixels: ['10n', '15h', '25h']
+			pixels: ['10n', '15h', '25h'],
+			stars: ['10n', '10h', '14h']
 		});
 	});
 
@@ -110,7 +115,9 @@ describe('difficulty', () => {
 		['bridges', '7n', '7h'],
 		['bridges', '10n', '10h'],
 		['pixels', '5n', '5h'],
-		['pixels', '10n', '10h']
+		['pixels', '10n', '10h'],
+		['stars', '6n', '6h'],
+		['stars', '10n', '10h']
 	])('%s tells %s from %s puzzles', (game, a, b) => {
 		const logic = GAME_LOGIC[game];
 		const [va, vb] = [a, b].map((key) => variant(logic.variants, key));

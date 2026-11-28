@@ -14,6 +14,8 @@ import { dealt, sourceOf, type PipesPuzzle } from '../src/lib/games/pipes/rules'
 import { solvePipes } from '../src/lib/games/pipes/solver';
 import type { PixelsPuzzle } from '../src/lib/games/pixels/rules';
 import { solvePixels } from '../src/lib/games/pixels/solver';
+import { around, STAR, type StarsPuzzle } from '../src/lib/games/stars/rules';
+import { solveStars } from '../src/lib/games/stars/solver';
 import type { SudokuPuzzle } from '../src/lib/games/sudoku/rules';
 import { solveSudoku } from '../src/lib/games/sudoku/solver';
 import { solveCalc } from '../src/lib/games/sudoku/calc/solver';
@@ -237,4 +239,22 @@ export function pixels(type = '10n', share = 0.5): Position {
 		width: puzzle.width,
 		height: puzzle.height
 	};
+}
+
+/**
+ * Stars: the stars in the upper rows of the board placed, with the dots the game sets around
+ * them, and crosses on the other cells there.
+ */
+export function stars(type = '10n', share = 0.5): Position {
+	const { id, puzzle } = first<StarsPuzzle>('stars', type);
+	const [solution] = solveStars(puzzle, 1).solutions;
+	const { width: w, height: h } = puzzle;
+	const upper = (c: number) => row(c, w) < h * share;
+	const placed = [...solution.keys()].filter((c) => upper(c) && solution[c] === STAR);
+	const dotted = new Set(placed.flatMap((c) => around(c, w, h)));
+	const cells = Array.from(solution, (m, c) =>
+		upper(c) && m === STAR ? STAR : upper(c) || dotted.has(c) ? CROSS : OPEN
+	);
+	const auto = cells.map((_, c) => (dotted.has(c) ? 1 : 0));
+	return { path: position('stars', type, id, { cells, auto }), width: w, height: h };
 }
