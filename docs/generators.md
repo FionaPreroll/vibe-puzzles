@@ -1,6 +1,6 @@
 # Puzzle generators
 
-How the six generators build puzzles, guarantee a unique solution and set the difficulty. Code: `src/lib/games/<game>/generator.ts` (Calcudoku: `src/lib/games/sudoku/calc/generator.ts`), with the solvers next to them.
+How the generators build puzzles, guarantee a unique solution and set the difficulty. Code: `src/lib/games/<game>/generator.ts` (Calcudoku: `src/lib/games/sudoku/calc/generator.ts`), with the solvers next to them.
 
 ## Common ground
 
@@ -32,13 +32,14 @@ The same ID must give the same puzzle on every device, in every browser and on t
 
 Every generator follows the same three steps:
 
-1. **Build a solution** at random: a filled grid, a set of tetrominoes, a partition into regions, a loop, a network of pipes, islands joined by bridges.
+1. **Build a solution** at random: a filled grid, a set of tetrominoes, a partition into regions, a loop, a network of pipes, islands joined by bridges, stars with regions grown around them.
 2. **Make it unique.**
    - Sudoku and Loop go the other way round: they start from a full grid (every digit, or every cell's clue) and remove givens or clues only while a logical solver still solves the puzzle, which proves the solution unique.
    - Calcudoku, Tetroid and Pinwheel use a complete solver (propagation plus backtracking) to look for a second solution, with `limit: 2` and a node budget. While it finds one, the generator changes the puzzle where the two solutions differ (a cell becomes its own cage, a cell moves to another region, a galaxy is split) and tries again. A search that runs out of nodes discards the attempt.
    - Pipes changes its network where the solver's techniques get stuck until they decide every tile, which, as with Sudoku and Loop, proves the solution unique.
+   - Stars moves cells between regions where its techniques get stuck until they decide every cell, as Pipes does with its network; where they stall, it moves a star of a second solution out of its region.
    - Bridges on 7×7 changes nothing: it draws new islands and bridges until its techniques decide every link (which proves the solution unique) at the requested level. From 10×10 on it changes bridges where its techniques get stuck until they decide every link, as Pipes does with its network.
-3. **Grade it.** A logical solver that never guesses replays the puzzle with a limited set of techniques. The difficulty is the weakest set of techniques that solves it. Easy and normal Sudoku, normal Tetroid, normal Loop and Pipes are right by construction: their last step already uses that logical solver (Sudoku digs with singles only, Loop with its basic rules; Tetroid reshapes regions until propagation solves the puzzle, Pipes its network until its techniques decide every tile). Otherwise, if the result does not match the requested difficulty, the generator starts a new attempt with the same `Rng` (so still deterministic), up to an attempt limit, and then keeps the best or first puzzle it found (see [Fallbacks](#fallbacks)).
+3. **Grade it.** A logical solver that never guesses replays the puzzle with a limited set of techniques. The difficulty is the weakest set of techniques that solves it. Easy and normal Sudoku, normal Tetroid, normal Loop, Pipes and normal Stars are right by construction: their last step already uses that logical solver (Sudoku digs with singles only, Loop with its basic rules; Tetroid reshapes regions until propagation solves the puzzle, Pipes its network until its techniques decide every tile). Otherwise, if the result does not match the requested difficulty, the generator starts a new attempt with the same `Rng` (so still deterministic), up to an attempt limit, and then keeps the best or first puzzle it found (see [Fallbacks](#fallbacks)).
 
 Each game's `GameLogic.fitsDifficulty(puzzle, variant)` applies the same rating to any stored puzzle; the collection script and tests use it.
 
@@ -54,8 +55,9 @@ Each game's `GameLogic.fitsDifficulty(puzzle, variant)` applies the same rating 
 | Pipes     | –                                          | Solvable by its three techniques alone, without trying anything            | –                                                                            |
 | Bridges   | –                                          | Counting and closed-off groups decide every link                           | Needs the connection rules or a one-step trial; never guessing               |
 | Pixels    | –                                          | The rows and columns alone decide every cell, one line at a time           | Needs cells tried both ways for 10 % to 35 % of the board; never guessing    |
+| Stars     | –                                          | One row, column or region at a time decides every cell                     | Needs bands of rows or columns, or a trial, for 10 % to 60 % of the board    |
 
-Specials use these levels too: Sudoku, Tetroid and Loop daily normal, weekly and monthly hard; Pinwheel all three hard. Pipes has one level; a board with wrap (opposite edges touch) is the harder kind of each size: daily 10×10, weekly 15×15 and monthly 25×25 with wrap. Bridges: daily 10×10 normal, weekly 15×15 and monthly 25×25 hard.
+Specials use these levels too: Sudoku, Tetroid and Loop daily normal, weekly and monthly hard; Pinwheel all three hard. Pipes has one level; a board with wrap (opposite edges touch) is the harder kind of each size: daily 10×10, weekly 15×15 and monthly 25×25 with wrap. Bridges: daily 10×10 normal, weekly 15×15 and monthly 25×25 hard. Stars: daily 10×10 normal, weekly 10×10 and monthly 14×14 hard.
 
 ## Sudoku
 
@@ -266,6 +268,31 @@ A picture that its flips do not decide, or a hard one under 10 %, is dropped, an
 
 Following the hints from the empty board solves every puzzle tried, never with a wrong step: 100 each of 5×5, 50 of 10×10, 20 of 15×15, 10 of 20×20 and 5 of 25×25, Normal and Hard (measured on 2026-11-27). On Normal puzzles _overlap_ takes 57 % (5×5) to 68 % of the steps, _done_ 42 % to 15 % and _reach_ 1 % to 20 %; _line_ under 1 %. A 5×5 Normal puzzle takes 9 to 19 steps (median 13). Hard puzzles need an _assumption_ every one, for 4 % to 6 % of their steps; _overlap_ takes about half of them, _reach_ 8 % (5×5) to 29 %, _done_ 37 % to 11 % and _line_ up to 4 %. A hint takes 0.03 ms (5×5) to 0.9 ms (25×25 Hard) on average, 49 ms at most.
 
+## Stars
+
+`generateStars(n, k, difficulty, seed)` in `src/lib/games/stars/generator.ts`. Types: 5×5, 6×6 and 8×8 with one star in every row, column and region, 10×10 with two and 14×14 with three, each Normal and Hard; daily 10×10 Normal, weekly 10×10 and monthly 14×14 Hard. The stars per unit go with the size (`STARS_PER_SIZE` in `logic.ts`) and show after it in the type's name, "10×10 ★★" (`Variant.note`). A puzzle is its regions (`regions`, one number per cell, as many regions as rows) and the stars per unit (`stars`). A state holds per cell 0 (not marked), 1 (a star) or 2 (crossed out), and which crosses the helpers set (`auto`; stored as a mark 3 of its own); a board is solved when every row, column and region has its stars and no two touch, not even at a corner.
+
+1. **Stars** (`randomStars`): row by row, a random set of `k` columns at least two apart and clear of the row above. Any two cells of two neighbouring columns in neighbouring rows touch, so such a pair holds a star in at most every other row; a set stays only if every pair still has room for the stars it lacks in the rows left. A search that tries more than 2,000 rows starts again (none of 200 seeds checked per size needed to).
+2. **Regions** (`randomRegions`): every star grows a patch, a random cell next to it at a time, each patch at its own random pace, so that some stay small and others spread out. With two or three stars per region, neighbouring patches then join in groups, the patch with the fewest free neighbours first. About one in six groupings on 10×10 and 14×14 leaves patches that cannot join; new stars are drawn then.
+3. **Decide** (`makeDecided`): a cell without a star moves to a neighbouring region (its own region staying joined), near the cells the techniques up to the level (`Basic` for Normal, `Count` for Hard) leave open. A move stays if it leaves no more cells open (with as many, no more freedom: the log of the ways each unit could still place its stars), otherwise it is undone; on Hard, `Basic` must still leave at least 10 % of the cells open. After 25 moves without fewer open cells, the complete solver looks for a second solution from what the techniques know (300 nodes) and moves a star of it that the solution does not have to a neighbouring region, where that solution then has a star too many. Where it finds none on Hard, `Trial` may decide the rest, which also proves the solution unique. After 400 moves, or more than three such rounds in a row without fewer open cells, the layout is given up. Once the techniques decide every cell, the solution is unique, as they only conclude what every solution has.
+4. **Harden** (Hard, when `Count` decides the layout): 120 more moves anywhere (`HARDEN`). Each stays if `Count` still decides every cell and `Basic` leaves at least as many open as before, up to 60 % of the cells. A hard puzzle whose share left to `Basic` lies outside 10 % to 60 % is dropped, so every one needs the stronger techniques for a fair part of the board but starts with some steps of the basic kind.
+
+Up to 200 layouts per puzzle (`ATTEMPTS`), all from the same `Rng`. On Hard, `Basic` leaves a median of 56 % to 58 % (5×5 to 10×10) and 47 % (14×14) of the cells open, at least 10 %. `Count` decides 98 % or more of the hard puzzles up to 8×8, 87 % on 10×10 and half of them on 14×14; the others need a `Trial`.
+
+**Solver** (`StarsSolver` in `solver.ts`) knows of each cell whether it holds a star, none, or is not decided yet, in the board's own marks, so the player's position is what the hints start from. Its techniques (`StarsLevel`):
+
+- `Basic`: one unit (row, column or region) at a time. The cells around a star hold none; a unit with all its stars holds no more; a unit with as many open cells as it lacks stars has a star in each. And every way to place a unit's missing stars in its open cells, without two touching and without giving another unit more than it takes, all at once (`placements`, while there are at most 200 ways to choose the cells, counted without the rules): a cell that no way uses holds no star, one that all use holds one, a cell next to a star of every way holds none, and a unit that every way gives all the stars it lacks holds none elsewhere (a region within one row leaves the rest of the row empty). A new star queues the units across its row, column and region for placing again, since what these take decides where the others' stars can go.
+- `Count`: bands of 1 to n − 1 neighbouring rows, or columns, against the regions (`bands`). As many regions within a band as it has lines: their stars are all the band takes, so its other cells hold none. As many regions reaching into it as it has lines: the band takes all their stars, so their cells outside it hold none. More regions within a band than lines, or fewer reaching into it, is a contradiction.
+- `Trial`: where `Count` gets stuck, every open cell is tried as a star and as empty, and `Count` follows from it; where that breaks a rule, the cell is the other way. As with Pixels, a trial that breaks nothing is not repeated for the cells it decides until something new is known.
+
+`solve` runs `Count` at every node and branches on the unit with the fewest open cells per missing star, a star first, with a node budget (20,000 for `countSolutions`). A generated puzzle takes one node. A unit test checks the solver against a plain row-by-row search on 144 random layouts of 5×5 to 8×8 with no, one or many solutions: the solutions agree exactly, and every cell each level decides holds in every solution.
+
+**On the board** (`analyze` in `rules.ts`): a row, column or region turns red when it has more stars than it takes, or too few cells left (neither crossed out nor next to a star) for the stars it lacks without two touching; a star that touches another turns red. The helpers (`applyAutoCrosses`) dot the empty cells around a star (on by default) and the rest of a unit with all its stars (off by default); a dot goes when nothing needs it any more, a cross the player set stays.
+
+**Hints** (`starsHint` in `hint.ts`) take the player's stars and crosses as what they know. Marks the solution breaks come first. Then the simplest reason that decides cells: _around_ (the cells around a star), _full_ (a unit with all its stars), _fill_ (a unit with as many cells left as it lacks stars), then the placements of a unit: _confined_ (they give another unit all the stars it lacks), _touched_ (one of them touches the cells), _always_ (all use the cells) and _never_ (a star there leaves no room for the others); then a _band_ (the one with the fewest lines); and where none decides a cell, _assumption_: the cell whose trial the other way breaks a rule soonest, with the unit or band that breaks. Within a reason, the unit with the most cells. The first press tints the unit (the star, the band's regions) and says where to look; the second marks the cells and says why.
+
+Following the hints from the empty board solves every puzzle tried, never with a wrong step: 100 each of 5×5 and 6×6, 50 each of 8×8 and 10×10, 20 of 14×14 Normal and 10 of 14×14 Hard (measured on 2026-11-28). On Normal puzzles _fill_ takes 31 % to 36 % of the steps, _full_ 7 % (14×14) to 39 % (8×8), _around_ 19 % to 23 %, _confined_ 8 % to 16 % and _touched_ 2 % to 24 %, the more the bigger the board; _always_ under 1 %. Hard puzzles add _band_ (6 % of the steps on 5×5, 0.4 % on 14×14) and need an _assumption_ on 2 of 100 puzzles of 5×5 and 6×6, none of 50 on 8×8, 7 of 50 on 10×10 and 7 of 10 on 14×14. _never_ comes last among the placements and did not come up. A 5×5 Normal puzzle takes 10 to 18 steps (median 14), a 14×14 Hard one 69 to 89. A hint takes 0.03 ms (5×5) to 0.4 ms (14×14 Hard) on average, 22 ms at most.
+
 ## Fallbacks
 
 Each generator has an attempt limit, so it always ends in bounded work. When no attempt hits the requested difficulty, the puzzle may not match it:
@@ -283,6 +310,7 @@ Each generator has an attempt limit, so it always ends in bounded work. When no 
 | Bridges 7×7    | 5,000    | None: `generation failed` (not observed; at most 1,128 tried)  |
 | Bridges 10×10+ | 2,000    | None: `generation failed` (not observed; at most 198 grown)    |
 | Pixels         | 200      | None: `generation failed` (not observed)                       |
+| Stars          | 200      | None: `generation failed` (not observed)                       |
 
 The limits are far above what the measurements below need, so in practice the difficulty is always right. A returned puzzle is always valid and unique.
 
@@ -364,6 +392,16 @@ Measured on 2026-10-09 (commit `e88783b`, after issue #84) with each game's `fit
 | Pixels 20×20 hard     | 25   | 25           | 125 ms  | 478 ms |
 | Pixels 25×25 normal   | 25   | 25           | 3 ms    | 101 ms |
 | Pixels 25×25 hard     | 25   | 25           | 422 ms  | 821 ms |
+| Stars 5×5 normal      | 200  | 200          | < 1 ms  | 8 ms   |
+| Stars 5×5 hard        | 200  | 200          | 20 ms   | 164 ms |
+| Stars 6×6 normal      | 200  | 200          | 1 ms    | 17 ms  |
+| Stars 6×6 hard        | 200  | 200          | 27 ms   | 236 ms |
+| Stars 8×8 normal      | 100  | 100          | 3 ms    | 26 ms  |
+| Stars 8×8 hard        | 100  | 100          | 40 ms   | 143 ms |
+| Stars 10×10 normal    | 100  | 100          | 43 ms   | 271 ms |
+| Stars 10×10 hard      | 100  | 100          | 146 ms  | 589 ms |
+| Stars 14×14 normal    | 50   | 50           | 186 ms  | 1.0 s  |
+| Stars 14×14 hard      | 25   | 25           | 0.6 s   | 3.1 s  |
 
 Loop was measured on 2026-10-10 (on top of commit `ccd2ccd`), with the clue-minimal definition of `fitsDifficulty`. Normal and hard puzzles have about as many clues (median 10 on 5×5, 19 on 7×7); the difference is how far the basic rules get. On a hard puzzle they stop with 13 % to 100 % of the edges still open (median 57 % on 5×5 and 50 % on 7×7, 100 seeds each), so every hard puzzle needs inside and outside for a good part of the board, not for one last edge.
 
@@ -376,6 +414,8 @@ Bridges was measured on 2026-11-26 (on top of commit `ad89a16`). A Bridges puzzl
 The Bridges sizes from 10×10 on were measured on 2026-11-27 (on top of commit `27450ee`), the same way. Of the normal puzzles, 51 % need `Count` alone on 10×10, 29 % on 15×15, 11 % on 20×20 and 4 % on 25×25, the others `Isolation`; every hard one needs `Connect`. The slowest 5 % of hard puzzles take 64 ms (10×10) to 282 ms (25×25) or more.
 
 Pixels was measured on 2026-11-27 (on top of commit `f334603`, with the rule against empty and full lines). A Pixels puzzle counts as graded right when the complete solver finds exactly one solution and `fitsDifficulty` agrees: the lines alone decide every cell on Normal, only the probe on Hard. None has an empty or a full line. The slowest 10 % of hard puzzles take 23 ms (5×5) to 717 ms (25×25) or more.
+
+Stars was measured on 2026-11-28 (on top of commit `ba9ce1a`, while the collection grew alongside). A Stars puzzle counts as graded right when the complete solver finds exactly one solution and `fitsDifficulty` agrees: `Basic` alone decides every cell on Normal; on Hard it leaves 10 % or more open and `Count` or `Trial` decides them. The slowest 10 % of hard puzzles take 65 ms (5×5) to 2.0 s (14×14) or more.
 
 Before the fix (2026-10-08, commit `9a96875`), Tetroid missed on up to 12 of 40 per type and on 5 of 12 at 20×20 normal, Pinwheel hard below 15×15 was graded right for only 2 to 16 of 40, and Tetroid 20×20 normal took a median of 8.3 s.
 
@@ -420,7 +460,7 @@ The Inside page (`/inside`) shows the generators at work from their own trace. A
 
 ## Tests and budgets
 
-- Unit tests per game check uniqueness, validity, determinism and the difficulty of generated puzzles: Sudoku (9×9, and a seed whose first 30 attempts failed), Calcudoku (4×4 to 7×7), Tetroid (6×6 and 8×8 normal and hard, 10×10 normal), Pinwheel (5×5 normal and hard, 7×7 and 10×10 hard), Loop (5×5, 7×7 and 10×10 normal and hard, 15×15 hard, the spread loop of big boards, single-edge trials against rating from the start, and the techniques on small patterns), Pipes (1,000 seeds each of 5×5 and 7×7, 200 of 10×10 and a few of every bigger size, with and without wrap; the techniques and the errors on small boards) Bridges (7×7 and 10×10 normal and hard, 15×15 hard; the grown layouts, the changes a link can take and the techniques on small boards) and Pixels (5×5 and 10×10 normal and hard, 15×15 hard; the line solver, the probe, puzzles with two solutions or none, and the hints on small boards).
+- Unit tests per game check uniqueness, validity, determinism and the difficulty of generated puzzles: Sudoku (9×9, and a seed whose first 30 attempts failed), Calcudoku (4×4 to 7×7), Tetroid (6×6 and 8×8 normal and hard, 10×10 normal), Pinwheel (5×5 normal and hard, 7×7 and 10×10 hard), Loop (5×5, 7×7 and 10×10 normal and hard, 15×15 hard, the spread loop of big boards, single-edge trials against rating from the start, and the techniques on small patterns), Pipes (1,000 seeds each of 5×5 and 7×7, 200 of 10×10 and a few of every bigger size, with and without wrap; the techniques and the errors on small boards) Bridges (7×7 and 10×10 normal and hard, 15×15 hard; the grown layouts, the changes a link can take and the techniques on small boards) Pixels (5×5 and 10×10 normal and hard, 15×15 hard; the line solver, the probe, puzzles with two solutions or none, and the hints on small boards) and Stars (5×5 to 10×10 normal and hard, 14×14 normal; the solver against a plain search on random layouts with no, one or many solutions, the placements, bands and trials on small boards, and the hints from the empty board).
 - `src/lib/games/generator-ids.test.ts` pins the puzzle behind a few IDs of every distinct generator setting (rule set, size, difficulty, wrap) and checks that every setting is pinned.
 - `src/lib/games/bank.test.ts` checks every stored puzzle for validity, a unique solution and its type's difficulty (special puzzles from `DIFFICULTY_CHECKED_FROM` on; see the README on `BANK_TEST_SINCE`).
 - `perf/generate.perf.ts` (`pnpm test:perf`) holds median time budgets per board size over five fixed seeds: 200 ms (5×5) up to 20 s (20×20 and larger), four times as much for Calcudoku. `PERF_BUDGET_SCALE` relaxes them on slow machines.

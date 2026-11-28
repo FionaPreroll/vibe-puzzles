@@ -361,7 +361,9 @@ const en = {
 		turnToMarks: 'Turn tiles only into ways that fit their notes',
 		dimSatisfied: 'Grey out islands that have all their bridges',
 		showGroup: 'Tint the islands joined to your last bridge',
-		dimDone: 'Grey out numbers whose blocks are in place'
+		dimDone: 'Grey out numbers whose blocks are in place',
+		autoCrossAround: 'Cross out the cells around a star',
+		autoCrossFull: 'Cross out the rest of a row, column or region with all its stars'
 	},
 	/** What each setting does, shown below it. Games and modes can word it their own way. */
 	settingHelp: {
@@ -433,7 +435,11 @@ const en = {
 		showGroup:
 			'After each move, tints every island joined by bridges to the link you just changed, so you see at a glance which islands already hang together.',
 		dimDone:
-			'Greys out a number once its block is in place: closed off by crosses or the edge, counted from the end of its line. A line whose filled cells make all its blocks greys out completely.'
+			'Greys out a number once its block is in place: closed off by crosses or the edge, counted from the end of its line. A line whose filled cells make all its blocks greys out completely.',
+		autoCrossAround:
+			'Puts small dots on the empty cells around each star: no star can go there. They go away with the star; your own crosses stay.',
+		autoCrossFull:
+			'Once a row, column or region has all its stars, its other empty cells get dots by themselves.'
 	},
 	source: {
 		title: 'Where new puzzles come from',
@@ -1362,6 +1368,115 @@ const en = {
 				thenCross1: 'So the highlighted cell stays empty: cross it out.',
 				stuck:
 					'No rule decides a cell here. Try filling the highlighted cell in your head and follow the rows and columns until one breaks.'
+			}
+		},
+		stars: {
+			/** The game's name, which follows the language. */
+			name: 'Stars',
+			tagline: 'Place stars: the same number in every row, column and region, and no two touching.',
+			rules: [
+				'Put stars into the grid so that every row, every column and every region (the areas inside the thick lines) holds the same number of them: one on boards up to 8×8, two on 10×10 and three on 14×14. The stars next to the size say how many.',
+				'No two stars touch, not even at a corner.',
+				'Cross out the cells that hold no star: the cells around a star, the rest of a row, column or region with all its stars, and every cell that cannot take one.'
+			],
+			notes: [
+				'By default the cells around a star are crossed out for you, with small dots; the settings can also cross out the rest of a finished row, column or region. Hints build on your stars and crosses.'
+			],
+			tool: { black: 'Star' },
+			toolHint: {
+				black:
+					'Click a cell to put a star in it, click again to take it away. Drag over cells, or right click, to cross them out.',
+				cross:
+					'Click a cell to cross it out: it holds no star. Click again to remove the cross; drag to cross out several cells.',
+				rotate:
+					'Each tap or click steps a cell from empty to star to cross and back. Drag over empty cells to cross them out, or from a cross to clear crosses.'
+			},
+			controlsMouse:
+				'Click a cell to put a star in it, right click to cross it out. Drag over empty cells to cross them all out; a drag from a cross clears the crosses on its way.',
+			controlsTouch:
+				'Tap a cell to step it from star to cross to empty, or pick Star or Cross. Hold a moment, then drag to cross out several cells.',
+			controlsKeys:
+				'Arrow keys or W, A, S, D move a cursor over the cells; Space puts a star under it or takes it away, Shift+Space crosses the cell out. Hold Shift or {mod} and press the arrows to cross out the cells on the way; letting go sets them. Esc hides the cursor.',
+			speech: {
+				star: 'star',
+				cross: 'crossed out',
+				count: '{placed} of {stars} stars',
+				row: 'Row: {stars}',
+				column: 'Column: {stars}',
+				region: 'Region: {stars}'
+			},
+			settingHelp: {
+				highlightErrors:
+					'Tints a row, column or region in red when it has more stars than it takes, or too few cells left for the stars it still needs, and paints stars red that touch another one.'
+			},
+			/** What the hint button says: where to look and which rule applies, then the cells. */
+			hints: {
+				mistake:
+					'The highlighted cells do not match the solution: a star where none goes, or a cross where a star goes. They stay highlighted until you change them.',
+				lookRow: 'Look at row {n}.',
+				lookCol: 'Look at column {n}.',
+				lookRegion: 'Look at the tinted region.',
+				aroundLook: 'Look at the tinted star: no two stars touch, not even at a corner.',
+				around: 'So none of the cells around it holds a star.',
+				fullLook: 'Count its stars.',
+				full: 'It has all its stars, so its other cells hold none.',
+				fillLook: 'Count the cells it has left for its stars.',
+				fill: 'It has just as many cells left as it still needs stars: each of them holds one.',
+				fill1: 'Only one cell is left for its last star.',
+				placeLook: 'Think through the places its missing stars can take.',
+				placeLook1: 'Think through the places its last star can take.',
+				confinedRow:
+					'Wherever they go, they give row {m} all the stars it still needs. So the rest of row {m} holds none.',
+				confinedRow1:
+					'Wherever it goes, it is the star that row {m} still needs. So the rest of row {m} holds none.',
+				confinedCol:
+					'Wherever they go, they give column {m} all the stars it still needs. So the rest of column {m} holds none.',
+				confinedCol1:
+					'Wherever it goes, it is the star that column {m} still needs. So the rest of column {m} holds none.',
+				confinedRegion:
+					'Wherever they go, they give the region of the highlighted cells all the stars it still needs. So the rest of that region holds none.',
+				confinedRegion1:
+					'Wherever it goes, it is the star that the region of the highlighted cells still needs. So the rest of that region holds none.',
+				touched: 'Wherever they go, one of them touches each highlighted cell.',
+				touched1: 'Wherever it goes, it touches the highlighted cells.',
+				always: 'Every way to place them without two touching uses the highlighted cells.',
+				never: 'A star there would leave no room for the others without two touching.',
+				bandLookRows: 'Look at rows {from} to {to} and the tinted regions.',
+				bandLookRows1: 'Look at row {from} and the tinted regions.',
+				bandLookCols: 'Look at columns {from} to {to} and the tinted regions.',
+				bandLookCols1: 'Look at column {from} and the tinted regions.',
+				bandWithin:
+					'The tinted regions lie inside these lines, as many regions as lines, so their stars are all the stars these lines take. The rest of these lines holds none.',
+				bandReach:
+					'Only the tinted regions reach into these lines, as many regions as lines, so these lines take all of their stars. The rest of these regions holds none.',
+				assumeLook:
+					'No rule decides a cell on its own any more: try out the tinted cell in your head.',
+				assumeStarRow:
+					'Suppose the highlighted cell held a star, and follow the rules from there: row {m} could no longer get its stars.',
+				assumeStarCol:
+					'Suppose the highlighted cell held a star, and follow the rules from there: column {m} could no longer get its stars.',
+				assumeStarRegion:
+					'Suppose the highlighted cell held a star, and follow the rules from there: the tinted region could no longer get its stars.',
+				assumeStarTouch:
+					'Suppose the highlighted cell held a star, and follow the rules from there: two stars would have to touch.',
+				assumeStarBand:
+					'Suppose the highlighted cell held a star, and follow the rules from there: some rows or columns could no longer get their stars from the regions in them.',
+				assumeEmptyRow:
+					'Suppose the highlighted cell held no star, and follow the rules from there: row {m} could no longer get its stars.',
+				assumeEmptyCol:
+					'Suppose the highlighted cell held no star, and follow the rules from there: column {m} could no longer get its stars.',
+				assumeEmptyRegion:
+					'Suppose the highlighted cell held no star, and follow the rules from there: the tinted region could no longer get its stars.',
+				assumeEmptyTouch:
+					'Suppose the highlighted cell held no star, and follow the rules from there: two stars would have to touch.',
+				assumeEmptyBand:
+					'Suppose the highlighted cell held no star, and follow the rules from there: some rows or columns could no longer get their stars from the regions in them.',
+				thenStar: 'So put a star on each highlighted cell.',
+				thenStar1: 'So put a star on the highlighted cell.',
+				thenCross: 'So the highlighted cells hold no star: cross them out.',
+				thenCross1: 'So the highlighted cell holds no star: cross it out.',
+				stuck:
+					'No rule decides a cell here. Try a star on the highlighted cell in your head and follow the rules until one breaks.'
 			}
 		}
 	}

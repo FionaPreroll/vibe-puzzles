@@ -349,7 +349,9 @@ const de: Dictionary = {
 		turnToMarks: 'Kacheln nur in Lagen drehen, die zu ihren Notizen passen',
 		dimSatisfied: 'Inseln mit allen Brücken ausgrauen',
 		showGroup: 'Inseln hinterlegen, die mit deiner letzten Brücke verbunden sind',
-		dimDone: 'Zahlen ausgrauen, deren Block an seinem Platz ist'
+		dimDone: 'Zahlen ausgrauen, deren Block an seinem Platz ist',
+		autoCrossAround: 'Felder um einen Stern durchstreichen',
+		autoCrossFull: 'Rest einer Zeile, Spalte oder Region mit allen Sternen durchstreichen'
 	},
 	/** Was jede Einstellung bewirkt, unter ihr angezeigt. Spiele und Modi können es eigens formulieren. */
 	settingHelp: {
@@ -425,7 +427,11 @@ const de: Dictionary = {
 		showGroup:
 			'Hinterlegt nach jedem Zug alle Inseln, die über Brücken mit der eben geänderten Verbindung zusammenhängen. So siehst du auf einen Blick, welche Inseln schon verbunden sind.',
 		dimDone:
-			'Graut eine Zahl aus, sobald ihr Block an seinem Platz ist: vom Ende der Reihe her gezählt und durch Kreuze oder den Rand abgeschlossen. Ergeben die gefüllten Felder einer Reihe alle ihre Blöcke, wird sie ganz ausgegraut.'
+			'Graut eine Zahl aus, sobald ihr Block an seinem Platz ist: vom Ende der Reihe her gezählt und durch Kreuze oder den Rand abgeschlossen. Ergeben die gefüllten Felder einer Reihe alle ihre Blöcke, wird sie ganz ausgegraut.',
+		autoCrossAround:
+			'Setzt kleine Punkte auf die leeren Felder um jeden Stern: Dort kann kein Stern stehen. Sie verschwinden mit dem Stern; deine eigenen Kreuze bleiben.',
+		autoCrossFull:
+			'Sobald eine Zeile, Spalte oder Region alle ihre Sterne hat, bekommen ihre übrigen leeren Felder von selbst Punkte.'
 	},
 	source: {
 		title: 'Woher neue Rätsel kommen',
@@ -1369,6 +1375,118 @@ const de: Dictionary = {
 				thenCross1: 'Also bleibt das markierte Feld leer: Streich es durch.',
 				stuck:
 					'Keine Regel legt hier ein Feld fest. Füll das markierte Feld im Kopf aus und folge den Zeilen und Spalten, bis eine nicht mehr passt.'
+			}
+		},
+		stars: {
+			/** Der Name des Spiels, der der Sprache folgt. */
+			name: 'Sterne',
+			tagline:
+				'Setz Sterne: gleich viele in jede Zeile, Spalte und Region, und keine zwei berühren sich.',
+			rules: [
+				'Setz Sterne so ins Gitter, dass jede Zeile, jede Spalte und jede Region (die Flächen innerhalb der dicken Linien) gleich viele davon enthält: einen auf Brettern bis 8×8, zwei auf 10×10 und drei auf 14×14. Die Sterne neben der Größe sagen, wie viele.',
+				'Zwei Sterne berühren sich nie, auch nicht an einer Ecke.',
+				'Streich die Felder durch, in denen kein Stern steht: die Felder um einen Stern, den Rest einer Zeile, Spalte oder Region mit allen Sternen und jedes Feld, das keinen mehr aufnehmen kann.'
+			],
+			notes: [
+				'Von sich aus werden die Felder um einen Stern mit kleinen Punkten durchgestrichen; in den Einstellungen lässt sich auch der Rest einer fertigen Zeile, Spalte oder Region durchstreichen. Tipps bauen auf deinen Sternen und Kreuzen auf.'
+			],
+			tool: { black: 'Stern' },
+			toolHint: {
+				black:
+					'Klick ein Feld, um einen Stern hineinzusetzen, ein zweiter Klick nimmt ihn weg. Zieh über Felder oder klick rechts, um sie durchzustreichen.',
+				cross:
+					'Klick ein Feld, um es durchzustreichen: Es enthält keinen Stern. Ein zweiter Klick nimmt das Kreuz weg; zieh, um mehrere Felder durchzustreichen.',
+				rotate:
+					'Jedes Tippen oder Klicken schaltet ein Feld von leer zu Stern zu Kreuz und zurück. Zieh über leere Felder, um sie durchzustreichen, oder von einem Kreuz aus, um Kreuze zu entfernen.'
+			},
+			controlsMouse:
+				'Klick ein Feld, um einen Stern hineinzusetzen, Rechtsklick streicht es durch. Zieh über leere Felder, um sie alle durchzustreichen; ein Zug von einem Kreuz aus entfernt die Kreuze auf dem Weg.',
+			controlsTouch:
+				'Tippe ein Feld an, um es von Stern zu Kreuz zu leer zu schalten, oder wähle Stern oder Kreuz. Halte kurz und zieh dann, um mehrere Felder durchzustreichen.',
+			controlsKeys:
+				'Pfeiltasten oder W, A, S, D bewegen einen Cursor über die Felder; die Leertaste setzt dort einen Stern oder nimmt ihn weg, Shift+Leertaste streicht das Feld durch. Halte Shift oder {mod} und drücke die Pfeile, um die Felder auf dem Weg durchzustreichen; beim Loslassen wird das übernommen. Esc blendet den Cursor aus.',
+			speech: {
+				star: 'Stern',
+				cross: 'durchgestrichen',
+				count: '{placed} von {stars} Sternen',
+				row: 'Zeile: {stars}',
+				column: 'Spalte: {stars}',
+				region: 'Region: {stars}'
+			},
+			settingHelp: {
+				highlightErrors:
+					'Hinterlegt eine Zeile, Spalte oder Region rot, wenn sie mehr Sterne hat, als sie aufnimmt, oder zu wenige Felder für die Sterne übrig hat, die ihr noch fehlen, und färbt Sterne rot, die einen anderen berühren.'
+			},
+			/** Was der Tipp sagt: wo man hinschaut und welche Regel gilt, dann die Felder. */
+			hints: {
+				mistake:
+					'Die markierten Felder passen nicht zur Lösung: ein Stern, wo keiner hingehört, oder ein Kreuz, wo ein Stern hingehört. Sie bleiben markiert, bis du sie änderst.',
+				lookRow: 'Schau dir Zeile {n} an.',
+				lookCol: 'Schau dir Spalte {n} an.',
+				lookRegion: 'Schau dir die hinterlegte Region an.',
+				aroundLook:
+					'Schau dir den hinterlegten Stern an: Zwei Sterne berühren sich nie, auch nicht an einer Ecke.',
+				around: 'Also enthält keins der Felder um ihn einen Stern.',
+				fullLook: 'Zähl ihre Sterne.',
+				full: 'Sie hat alle ihre Sterne, also enthalten ihre übrigen Felder keinen.',
+				fillLook: 'Zähl die Felder, die ihr für ihre Sterne bleiben.',
+				fill: 'Ihr bleiben genau so viele Felder, wie ihr noch Sterne fehlen: In jedem davon steht einer.',
+				fill1: 'Für ihren letzten Stern bleibt nur ein Feld.',
+				placeLook: 'Geh die Stellen durch, an denen ihre fehlenden Sterne stehen können.',
+				placeLook1: 'Geh die Stellen durch, an denen ihr letzter Stern stehen kann.',
+				confinedRow:
+					'Wo sie auch stehen, sie geben Zeile {m} alle Sterne, die ihr noch fehlen. Also enthält der Rest von Zeile {m} keinen.',
+				confinedRow1:
+					'Wo er auch steht, er ist der Stern, der Zeile {m} noch fehlt. Also enthält der Rest von Zeile {m} keinen.',
+				confinedCol:
+					'Wo sie auch stehen, sie geben Spalte {m} alle Sterne, die ihr noch fehlen. Also enthält der Rest von Spalte {m} keinen.',
+				confinedCol1:
+					'Wo er auch steht, er ist der Stern, der Spalte {m} noch fehlt. Also enthält der Rest von Spalte {m} keinen.',
+				confinedRegion:
+					'Wo sie auch stehen, sie geben der Region der markierten Felder alle Sterne, die ihr noch fehlen. Also enthält der Rest dieser Region keinen.',
+				confinedRegion1:
+					'Wo er auch steht, er ist der Stern, der der Region der markierten Felder noch fehlt. Also enthält der Rest dieser Region keinen.',
+				touched: 'Wo sie auch stehen, einer von ihnen berührt jedes markierte Feld.',
+				touched1: 'Wo er auch steht, er berührt die markierten Felder.',
+				always:
+					'Jede Möglichkeit, sie so zu setzen, dass sich keine zwei berühren, nutzt die markierten Felder.',
+				never: 'Ein Stern dort ließe keinen Platz für die anderen, ohne dass sich zwei berühren.',
+				bandLookRows: 'Schau dir die Zeilen {from} bis {to} und die hinterlegten Regionen an.',
+				bandLookRows1: 'Schau dir Zeile {from} und die hinterlegten Regionen an.',
+				bandLookCols: 'Schau dir die Spalten {from} bis {to} und die hinterlegten Regionen an.',
+				bandLookCols1: 'Schau dir Spalte {from} und die hinterlegten Regionen an.',
+				bandWithin:
+					'Die hinterlegten Regionen liegen ganz in diesen Reihen, so viele Regionen wie Reihen, also sind ihre Sterne alle Sterne, die diese Reihen aufnehmen. Der Rest dieser Reihen enthält keinen.',
+				bandReach:
+					'Nur die hinterlegten Regionen reichen in diese Reihen, so viele Regionen wie Reihen, also nehmen diese Reihen alle ihre Sterne auf. Der Rest dieser Regionen enthält keinen.',
+				assumeLook:
+					'Keine Regel legt allein noch ein Feld fest: Probier das hinterlegte Feld im Kopf aus.',
+				assumeStarRow:
+					'Angenommen, im markierten Feld stünde ein Stern: Folge den Regeln von dort aus, bis Zeile {m} ihre Sterne nicht mehr bekommt.',
+				assumeStarCol:
+					'Angenommen, im markierten Feld stünde ein Stern: Folge den Regeln von dort aus, bis Spalte {m} ihre Sterne nicht mehr bekommt.',
+				assumeStarRegion:
+					'Angenommen, im markierten Feld stünde ein Stern: Folge den Regeln von dort aus, bis die hinterlegte Region ihre Sterne nicht mehr bekommt.',
+				assumeStarTouch:
+					'Angenommen, im markierten Feld stünde ein Stern: Folge den Regeln von dort aus, bis sich zwei Sterne berühren müssten.',
+				assumeStarBand:
+					'Angenommen, im markierten Feld stünde ein Stern: Folge den Regeln von dort aus, bis einige Zeilen oder Spalten ihre Sterne nicht mehr aus ihren Regionen bekommen.',
+				assumeEmptyRow:
+					'Angenommen, im markierten Feld stünde kein Stern: Folge den Regeln von dort aus, bis Zeile {m} ihre Sterne nicht mehr bekommt.',
+				assumeEmptyCol:
+					'Angenommen, im markierten Feld stünde kein Stern: Folge den Regeln von dort aus, bis Spalte {m} ihre Sterne nicht mehr bekommt.',
+				assumeEmptyRegion:
+					'Angenommen, im markierten Feld stünde kein Stern: Folge den Regeln von dort aus, bis die hinterlegte Region ihre Sterne nicht mehr bekommt.',
+				assumeEmptyTouch:
+					'Angenommen, im markierten Feld stünde kein Stern: Folge den Regeln von dort aus, bis sich zwei Sterne berühren müssten.',
+				assumeEmptyBand:
+					'Angenommen, im markierten Feld stünde kein Stern: Folge den Regeln von dort aus, bis einige Zeilen oder Spalten ihre Sterne nicht mehr aus ihren Regionen bekommen.',
+				thenStar: 'Also setz in jedes markierte Feld einen Stern.',
+				thenStar1: 'Also setz in das markierte Feld einen Stern.',
+				thenCross: 'Also enthalten die markierten Felder keinen Stern: Streich sie durch.',
+				thenCross1: 'Also enthält das markierte Feld keinen Stern: Streich es durch.',
+				stuck:
+					'Keine Regel legt hier ein Feld fest. Setz im Kopf einen Stern in das markierte Feld und folge den Regeln, bis eine verletzt ist.'
 			}
 		}
 	}

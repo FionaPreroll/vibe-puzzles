@@ -92,8 +92,12 @@ export function tSteps(key: string): TutorialText[] {
 export function variantLabel(v: Variant): string {
 	if (v.special) return t(`special.${v.special}`);
 	const mode = v.mode ? `${t(`mode.${v.mode}`)} ` : '';
-	return `${mode}${v.width}×${v.height} ${columnLabel(variantColumn(v))}`;
+	return `${mode}${sizeLabel(v)} ${columnLabel(variantColumn(v))}`;
 }
+
+/** The size of a puzzle type, with what the size alone does not say: "10×10 ★★". */
+export const sizeLabel = (v: Variant): string =>
+	`${v.width}×${v.height}${v.note ? ` ${v.note}` : ''}`;
 
 /** The picker's column of a regular puzzle type: its difficulty, or `wrap` for one with wrap. */
 export const variantColumn = (v: Variant): string => (v.wrap ? 'wrap' : v.difficulty);

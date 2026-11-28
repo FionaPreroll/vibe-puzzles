@@ -13,7 +13,8 @@ describe('game page', () => {
 			{ game: 'loop' },
 			{ game: 'pipes' },
 			{ game: 'bridges' },
-			{ game: 'pixels' }
+			{ game: 'pixels' },
+			{ game: 'stars' }
 		]);
 	});
 
