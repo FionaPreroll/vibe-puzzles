@@ -1,0 +1,10 @@
+{
+	"version": 2,
+	"game": "pipes",
+	"variant": "daily",
+	"puzzles": [
+		{"id":172892524,"period":"2028-01-01","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"2719c1c76445968aa215cb5817e55c4e7a2dd12445d3ee1cb318b3ee5e549ade7775b189a3e4d232e3cae9d5ac1494596542"}},
+		{"id":441308620,"period":"2028-01-02","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"c31482c3615e7c58e89e8d44a4a4c6266e3ced68a43d4ee38aa52d5beaeddddb26b3833e2e2e3be615339e1481c648c375a2"}},
+		{"id":709750524,"period":"2028-01-03","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"2ea98c83a1184b2ec754e34eae1541558aa5cb6a8acd6b75e64b5e7de3326b72748bd83628bda4625ee77c5da3218178232c"}}
+	]
+}
