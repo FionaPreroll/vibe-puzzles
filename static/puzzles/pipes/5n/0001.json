@@ -27,6 +27,11 @@
 		{"id":779990896,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"8c2d81bed66ed62a94d695842"}},
 		{"id":1027330240,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"4c19233d316d68ac737e16e12"}},
 		{"id":514600992,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"2acc111b36b77ee5721a83542"}},
-		{"id":614688336,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"887343ae9988e91babd6ca819"}}
+		{"id":614688336,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"887343ae9988e91babd6ca819"}},
+		{"id":269104768,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"134293c7bb3d98a872123ead1"}},
+		{"id":233485184,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"15e38416aaeaadde8cab12c26"}},
+		{"id":312721344,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"15da937d13417e982d1a3a781"}},
+		{"id":984961936,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"88118bdee6147746ee8522ea6"}},
+		{"id":63113552,"puzzle":{"width":5,"height":5,"wrap":false,"tiles":"c6c8887c2a2c77e58ec3ca364"}}
 	]
 }
