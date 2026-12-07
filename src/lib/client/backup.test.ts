@@ -408,6 +408,7 @@ describe('backup', () => {
 			expect(backupPart('save:loop:7n:2026-10-01')).toEqual({ part: 'saves', game: 'loop' });
 			expect(backupPart('bankPlayed:loop:7n')).toEqual({ part: 'stats', game: 'loop' });
 			expect(backupPart('tutorialDone:sudoku:calc')).toEqual({ part: 'settings', game: 'sudoku' });
+			expect(backupPart('playType:sudoku:calc')).toEqual({ part: 'settings', game: 'sudoku' });
 			expect(backupPart('constructor:x')).toEqual({ part: 'settings' });
 			expect(backupGames(from)).toEqual(['loop', 'sudoku']);
 		});

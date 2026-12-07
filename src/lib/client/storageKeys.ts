@@ -79,6 +79,13 @@ export const boardZoomKey = (game: string, variant: string) => `boardZoom:${game
 /** `settings:<game>`: the game's settings (`GameSettings`). */
 export const settingsKey = (game: string) => `settings:${game}`;
 
+/**
+ * `playType:<game>[:<mode>]`: the puzzle type the home page's Play button of a game (or of one of
+ * its modes, e.g. Calcudoku in Sudoku) opens, as picked in its menu.
+ */
+export const playTypeKey = (game: string, mode?: string) =>
+	`playType:${game}${mode ? `:${mode}` : ''}`;
+
 /** `tool:<game>`: the tool picked last. */
 export const toolKey = (game: string) => `tool:${game}`;
 

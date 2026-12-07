@@ -81,7 +81,9 @@ const de: Dictionary = {
 		newHere: 'Neu hier? Jedes Tutorial dauert nur eine Minute.',
 		learn: '{game} lernen',
 		play: 'Spielen',
-		playGame: '{game} spielen'
+		playGame: '{game} spielen',
+		playType: 'Rätseltyp für {game}: {variant}',
+		playTypes: 'Rätseltypen für {game}'
 	},
 	game: {
 		menu: '{game}-Menü',

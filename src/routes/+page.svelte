@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
+	import PlayButton from '#lib/components/PlayButton.svelte';
 	import Bat from '#lib/components/halloween/Bat.svelte';
 	import Candle from '#lib/components/halloween/Candle.svelte';
 	import CandyCorn from '#lib/components/halloween/CandyCorn.svelte';
@@ -253,15 +254,19 @@
 				</a>
 				<p class="mt-1 text-xs text-stone-500 dark:text-stone-400">{nextDailyText(now)}</p>
 			{/if}
-			<!-- A game with modes gets a button per mode, each named: "Play Sudoku", "Play Calcudoku". -->
+			<!-- A game with modes gets a button per mode, each named: "Play Sudoku", "Play Calcudoku".
+			     Each opens the puzzle type picked in its menu. -->
 			<div class="mt-3 flex flex-wrap gap-2">
-				<a class="btn btn-primary" href={gameUrl(game.id)}
-					>{modes.length ? t('home.playGame', { game: game.name }) : t('home.play')}</a
-				>
+				<PlayButton
+					{game}
+					text={modes.length ? t('home.playGame', { game: game.name }) : t('home.play')}
+				/>
 				{#each modes as m (m.mode)}
-					<a class="btn btn-primary" href={gameUrl(game.id, m.key)}
-						>{t('home.playGame', { game: t(`mode.${m.mode}`) })}</a
-					>
+					<PlayButton
+						{game}
+						mode={m.mode}
+						text={t('home.playGame', { game: t(`mode.${m.mode}`) })}
+					/>
 				{/each}
 			</div>
 		</li>
