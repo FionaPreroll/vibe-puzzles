@@ -4,6 +4,7 @@ import {
 	boardZoomKey,
 	KEY,
 	parseSaveKey,
+	playTypeKey,
 	SAVE_PREFIX,
 	saveKey,
 	settingsKey,
@@ -53,6 +54,8 @@ describe('other keys', () => {
 		expect(boardZoomKey('pinwheel', '7n')).toBe('boardZoom:pinwheel:7n');
 		expect(settingsKey('sudoku')).toBe('settings:sudoku');
 		expect(toolKey('tetroid')).toBe('tool:tetroid');
+		expect(playTypeKey('loop')).toBe('playType:loop');
+		expect(playTypeKey('sudoku', 'calc')).toBe('playType:sudoku:calc');
 		expect(tutorialSeenKey('tetroid')).toBe('tutorialSeen:tetroid');
 		expect(tutorialDoneKey('sudoku')).toBe('tutorialDone:sudoku');
 		expect(tutorialDoneKey('sudoku', 'calc')).toBe('tutorialDone:sudoku:calc');
@@ -79,6 +82,8 @@ describe('other keys', () => {
 			boardZoomKey('g', 'v'),
 			settingsKey('g'),
 			toolKey('g'),
+			playTypeKey('g'),
+			playTypeKey('g', 'm'),
 			tutorialSeenKey('g'),
 			tutorialDoneKey('g', 'm'),
 			...Object.values(KEY)

@@ -84,7 +84,11 @@ const en = {
 		learn: 'Learn {game}',
 		play: 'Play',
 		/** On the card of a game with modes, one button per mode (Sudoku and Calcudoku). */
-		playGame: 'Play {game}'
+		playGame: 'Play {game}',
+		/** The part of a Play button that shows and picks the puzzle type it opens. */
+		playType: 'Puzzle type for {game}: {variant}',
+		/** The menu of that part. */
+		playTypes: '{game} puzzle types'
 	},
 	game: {
 		menu: '{game} menu',
