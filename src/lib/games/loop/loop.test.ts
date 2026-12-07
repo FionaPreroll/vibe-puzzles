@@ -407,6 +407,7 @@ describe('trace', () => {
 		return lines(p, ...keys);
 	};
 
+	// 30 puzzles take about 3.5 s under coverage on a slow CI runner, close to the 5 s default.
 	it('changes no puzzle', () => {
 		for (const [size, difficulty] of [
 			[5, 'normal'],
@@ -422,7 +423,7 @@ describe('trace', () => {
 				);
 			}
 		}
-	});
+	}, 30_000);
 
 	it('replays the last attempt to the loop, its clues and the puzzle', () => {
 		const { events, trace } = record();

@@ -118,17 +118,22 @@ describe('difficulty', () => {
 		['pixels', '10n', '10h'],
 		['stars', '6n', '6h'],
 		['stars', '10n', '10h']
-	])('%s tells %s from %s puzzles', (game, a, b) => {
-		const logic = GAME_LOGIC[game];
-		const [va, vb] = [a, b].map((key) => variant(logic.variants, key));
-		for (const seed of [1, 2]) {
-			const [pa, pb] = [va, vb].map((v) => logic.generate(v, seed));
-			expect(logic.fitsDifficulty(pa, va)).toBe(true);
-			expect(logic.fitsDifficulty(pb, vb)).toBe(true);
-			expect(logic.fitsDifficulty(pa, vb)).toBe(false);
-			expect(logic.fitsDifficulty(pb, va)).toBe(false);
-		}
-	});
+	])(
+		'%s tells %s from %s puzzles',
+		(game, a, b) => {
+			const logic = GAME_LOGIC[game];
+			const [va, vb] = [a, b].map((key) => variant(logic.variants, key));
+			for (const seed of [1, 2]) {
+				const [pa, pb] = [va, vb].map((v) => logic.generate(v, seed));
+				expect(logic.fitsDifficulty(pa, va)).toBe(true);
+				expect(logic.fitsDifficulty(pb, vb)).toBe(true);
+				expect(logic.fitsDifficulty(pa, vb)).toBe(false);
+				expect(logic.fitsDifficulty(pb, va)).toBe(false);
+			}
+		},
+		// Stars 10×10 takes 2–5 s under coverage, and on a slow CI runner more than the 5 s default.
+		30_000
+	);
 });
 
 describe('tetroid logic', () => {
