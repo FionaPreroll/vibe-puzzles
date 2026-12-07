@@ -36,6 +36,7 @@ const GAME_KEYS: Record<string, BackupPart> = {
 	bankPlayed: 'stats',
 	settings: 'settings',
 	tool: 'settings',
+	playType: 'settings',
 	boardZoom: 'settings',
 	tutorialSeen: 'settings',
 	tutorialDone: 'settings'

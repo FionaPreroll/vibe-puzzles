@@ -13,13 +13,21 @@
 
 	/**
 	 * Puzzle types as a size × difficulty table (one per rule set, e.g. Calcudoku in Sudoku; types
-	 * with wrap get a column of their own) plus the specials with their status.
+	 * with wrap get a column of their own) plus the specials with their status. `only` keeps the
+	 * table of one rule set ('' for the game's main one) and leaves out the specials, as the home
+	 * page's Play menus do.
 	 */
-	let { game, current, onpick }: { game: AnyGame; current: string; onpick: (key: string) => void } =
-		$props();
+	let {
+		game,
+		current,
+		onpick,
+		only
+	}: { game: AnyGame; current: string; onpick: (key: string) => void; only?: string } = $props();
 
-	const regular = $derived(game.variants.filter((v) => !v.special));
-	const specials = $derived(game.variants.filter((v) => v.special));
+	const regular = $derived(
+		game.variants.filter((v) => !v.special && (only === undefined || (v.mode ?? '') === only))
+	);
+	const specials = $derived(only === undefined ? game.variants.filter((v) => v.special) : []);
 	const modes = $derived([...new Set(regular.map((v) => v.mode ?? ''))]);
 	const columns = $derived([...new Set(regular.map(variantColumn))]);
 	const sizesOf = (mode: string) => [
@@ -67,7 +75,7 @@
 {/snippet}
 
 {#each modes as mode (mode)}
-	{#if mode}<h3 class="section-title mt-3">{t(`mode.${mode}`)}</h3>{/if}
+	{#if mode && only === undefined}<h3 class="section-title mt-3">{t(`mode.${mode}`)}</h3>{/if}
 	<table class="w-full table-fixed text-center">
 		<tbody>
 			{#each sizesOf(mode) as size (size)}

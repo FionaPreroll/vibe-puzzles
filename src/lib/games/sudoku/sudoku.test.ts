@@ -291,6 +291,7 @@ describe('trace', () => {
 		return { events, trace: (e: SudokuTraceEvent) => void events.push(e) };
 	};
 
+	// 24 puzzles take about 3.5 s under coverage on a slow CI runner, close to the 5 s default.
 	it('changes no puzzle', () => {
 		for (const difficulty of ['easy', 'normal', 'hard'] as const) {
 			for (const seed of [1, 2, 3, 386]) {
@@ -300,7 +301,7 @@ describe('trace', () => {
 				);
 			}
 		}
-	});
+	}, 30_000);
 
 	it('replays the search and the digging to the generated puzzle', () => {
 		for (const seed of [1, 2, 3]) {

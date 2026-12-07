@@ -174,9 +174,7 @@ test('the Sudoku screenshot shows the whole board', async ({ page }) => {
 	expect(size).toEqual([width, width]);
 });
 
-test('the Sudoku card on the home page plays Sudoku or Calcudoku, side by side', async ({
-	page
-}) => {
+test('the Sudoku card on the home page plays Sudoku or Calcudoku', async ({ page }) => {
 	await page.addInitScript(() => localStorage.setItem('vp:tutorialSeen:sudoku', 'true'));
 	await page.setViewportSize({ width: 320, height: 800 });
 	await page.goto('/');
@@ -187,11 +185,15 @@ test('the Sudoku card on the home page plays Sudoku or Calcudoku, side by side',
 	const calc = card.getByRole('link', { name: 'Play Calcudoku', exact: true });
 	await expect(sudoku).toBeVisible();
 	await expect(calc).toBeVisible();
-	// In English they share a line even on the narrowest phone; longer names (German, the winter
-	// look's larger buttons) put the second one below the first.
-	const [a, b] = [(await sudoku.boundingBox())!, (await calc.boundingBox())!];
-	expect(b.y).toBe(a.y);
-	expect(b.x).toBeGreaterThan(a.x + a.width);
+	// Each button with its type fits into the card even on the narrowest phone.
+	const box = (await card.boundingBox())!;
+	for (const type of [
+		card.getByRole('button', { name: 'Puzzle type for Sudoku: Easy' }),
+		card.getByRole('button', { name: 'Puzzle type for Calcudoku: 5×5 Easy' })
+	]) {
+		const b = (await type.boundingBox())!;
+		expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width);
+	}
 	// Games without modes keep their plain "Play".
 	const tetroid = page
 		.getByRole('listitem')
@@ -206,6 +208,57 @@ test('the Sudoku card on the home page plays Sudoku or Calcudoku, side by side',
 	).toBeVisible();
 	const board = page.getByRole('application', { name: 'Puzzle board' });
 	await expect(board.locator('g.cages text').first()).toBeVisible({ timeout: 30_000 });
+});
+
+test('a Play button on the home page remembers the puzzle type picked in its menu', async ({
+	page
+}) => {
+	await page.addInitScript(() => localStorage.setItem('vp:tutorialSeen:sudoku', 'true'));
+	await page.setViewportSize({ width: 412, height: 830 });
+	await page.goto('/');
+	const card = page
+		.getByRole('listitem')
+		.filter({ has: page.getByRole('heading', { name: 'Sudoku' }) });
+	const calc = card.getByRole('link', { name: 'Play Calcudoku', exact: true });
+	const type = card.getByRole('button', { name: /^Puzzle type for Calcudoku:/ });
+	await expect(type).toHaveText('5×5 Easy');
+
+	// The menu lists the Calcudoku types only, the current one marked, and no specials.
+	await type.click();
+	const menu = page.getByRole('dialog', { name: 'Calcudoku puzzle types' });
+	await expect(menu).toBeVisible();
+	await expect(menu.getByRole('button', { name: 'Calcudoku 5×5 Easy' })).toHaveAttribute(
+		'aria-current',
+		'true'
+	);
+	await expect(menu.getByRole('button', { name: /^9×9/ })).toHaveCount(0);
+	await expect(menu.getByRole('button', { name: /Daily/ })).toHaveCount(0);
+	// The card does not cut it off: its last row can be pressed.
+	await menu.getByRole('button', { name: 'Calcudoku 9×9 Hard' }).click({ trial: true });
+
+	// Picking only chooses: the menu closes and the button names the new type.
+	await menu.getByRole('button', { name: 'Calcudoku 7×7 Hard' }).click();
+	await expect(menu).toBeHidden();
+	await expect(page).toHaveURL(/\/$/);
+	await expect(type).toHaveText('7×7 Hard');
+	await expect(calc).toHaveAttribute('href', /\/sudoku\?v=c7h$/);
+	// Sudoku's own button keeps its type.
+	await expect(card.getByRole('button', { name: 'Puzzle type for Sudoku: Easy' })).toBeVisible();
+
+	// Escape closes the menu without a change.
+	await type.click();
+	await expect(menu).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(menu).toBeHidden();
+
+	// Remembered: after a reload the button still plays Calcudoku 7×7 Hard.
+	await page.reload();
+	await expect(type).toHaveText('7×7 Hard');
+	await calc.click();
+	await expect(page).toHaveURL(/\/sudoku\?v=c7h$/);
+	await expect(
+		page.getByRole('button', { name: /Calcudoku 7×7 Hard, Puzzle types/ })
+	).toBeVisible();
 });
 
 test('Calcudoku shows cages with their results and checks rows and columns', async ({ page }) => {
