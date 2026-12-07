@@ -32,6 +32,11 @@
 		{"id":882643557,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"eb3567818988e9381e2b2214e82e674d81725771d9ca7eaedd3b2c5b486c458e2b7e34e84e5714eb64876d79e2125e5e8894"}},
 		{"id":798061349,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"185181c41a9ece797244595ad969984898ee57ed89eed78619c8471ea924d9dd8753a2e21c766cbdc827d8d11ecd68b48ab7"}},
 		{"id":534910229,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"38d3116e7b419e4d762a9d17451c7e4c3d95525c827b1a67b62453777376deede979dcd886c95a519b528674681498831114"}},
-		{"id":8509813,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"1675273de9947ebeb586247d3c29172817175e2a56ee8db697787deb47c3466a4a6ba2826a4c364ce57e42118e2346473142"}}
+		{"id":8509813,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"1675273de9947ebeb586247d3c29172817175e2a56ee8db697787deb47c3466a4a6ba2826a4c364ce57e42118e2346473142"}},
+		{"id":746520229,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"2ec2188d242c57ca551abb99673a5c7d94758ed521accd7d24c1aebd19dea8bd3d5daca4479392cd566adc388868762c1641"}},
+		{"id":707205733,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"18c3ddaa345919aa92868b24beea112bebb69ea654ee877824bca37dceed2a54556e6734c288ab5de311188765a4bbe51948"}},
+		{"id":299329365,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"488b5415acd5ae6cbbd2e4c9b628446a48565d416589ea32255db8ebb1c9aced75b5c8ba3a5e794b434ea84b4a8b5bc8cc17"}},
+		{"id":57725045,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"79c48c8261c955abd6cd48441bb7ed6e693154c2948cb6e5c6282b17b13d3b5dae7794d218c4ad7c54757bee8a19721cac22"}},
+		{"id":157576917,"puzzle":{"width":10,"height":10,"wrap":true,"tiles":"1b4776185495e6cd13d341e44edc4824749de45d1362d7c46bcee565ee57ac48736e8e165442b689db187477ea2a2b325594"}}
 	]
 }
