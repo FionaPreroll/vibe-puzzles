@@ -12,6 +12,13 @@
 		{"id":709724716,"period":"2028-01-07","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"28239c589497553b3ac197e847389318b27e1b6888debda6cea4e55b69787eece8db62a2aad793d11852a814744d743ab26c"}},
 		{"id":978244044,"period":"2028-01-08","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"19ec41c834394eeed2d12d5d3edeb41c8a7749e1245eea643c3b595ee51a871dcea72a168847c7984ebea3b37c8b842a6484"}},
 		{"id":172944140,"period":"2028-01-09","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"8271c5861177d3bc872aa11ee239d6a145e8a863158373acb96d49b9e5e229ed3bd8c395d9ded3aaa4d934b5e138811ab8c8"}},
-		{"id":443713756,"period":"2028-01-10","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"2aa6c484621c8a51dcdd4a5a5678a4adbe5c91785d197dbbdcb91dd5e92aa2ac79bdca29aed8b92a4cc71cbb2a2a64238886"}}
+		{"id":443713756,"period":"2028-01-10","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"2aa6c484621c8a51dcdd4a5a5678a4adbe5c91785d197dbbdcb91dd5e92aa2ac79bdca29aed8b92a4cc71cbb2a2a64238886"}},
+		{"id":175271852,"period":"2028-01-11","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"488da8c431acab2358b47a5b4de176149a2a6ed686cb7db6428dbabe65ecb9ee6dae9a74554d42a8b61d2d68b4828d2124b6"}},
+		{"id":980597564,"period":"2028-01-12","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"848e12c4bca6abe8a8d8a34169b8b1aa136cd8b6977578bde5cadeeabe55429da545423a67aa3dac43ddb28941238ad55552"}},
+		{"id":712155660,"period":"2028-01-13","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"8d2c22e83c2e6a2353d882eb8db77256e9be4369bbc9abc7658d9a3eb5288e55e42c743c15be62d4187e227ba82a39588951"}},
+		{"id":443739564,"period":"2028-01-14","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"314788c4c83a7e2cdb5495d32e647314934e24742ec95775e344b947b3d39dc7ebcb82126d8d6dd2c7dd67aac62e11218289"}},
+		{"id":175297660,"period":"2028-01-15","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"1621997ad41ed4b9c2418c67a11756c68e5e47b66b5dd3e3152745dd31816e4eebddd3a16371741673e351eda4422423c3a8"}},
+		{"id":980623372,"period":"2028-01-16","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"86a28b84343b9b65cba14332d647eb598272ed14b72c31bc126b7e7be61b87416db5e6c748dee6d4a5bd788a332248344e42"}},
+		{"id":712181468,"period":"2028-01-17","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"22c1ac24d9be981eba614e1caed1328d28d3eac15baa7bd5bebb6b3dd3125aa1eda7e415e4a154662e58d17187462cd444a6"}}
 	]
 }
