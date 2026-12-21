@@ -156,14 +156,17 @@ async function session(page: Page, name: string, touch: boolean) {
 		await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 	};
 	const puzzleId = () => page.locator('.font-mono.select-all').textContent();
+	/**
+	 * Large types ("15n", "20×20 Hard") can take 15 seconds and more to generate, so their puzzles
+	 * always come from the collection (which also keeps the app from generating any ahead).
+	 */
+	const large = (type: string | null) => /^(15|20)\D/.test(type ?? '');
+	const useSource = (source: 'bank' | 'local') =>
+		page.evaluate((s) => localStorage.setItem('vp:puzzleSource', JSON.stringify(s)), source);
 	const newPuzzle = async () => {
 		// Puzzles come from the collection or are generated on the device (in a worker).
-		// Large ones take long to generate, so those always come from the collection.
-		const large = /^(15|20)/.test(new URL(page.url()).searchParams.get('v') ?? '');
-		await page.evaluate(
-			(s) => localStorage.setItem('vp:puzzleSource', JSON.stringify(s)),
-			large ? 'bank' : pick(['bank', 'device'])
-		);
+		const type = new URL(page.url()).searchParams.get('v');
+		await useSource(large(type) ? 'bank' : pick(['bank', 'local']));
 		const before = await puzzleId();
 		await page.getByRole('button', { name: 'New puzzle' }).click();
 		await agree(page);
@@ -192,7 +195,9 @@ async function session(page: Page, name: string, touch: boolean) {
 			const types = page
 				.getByRole('navigation', { name: 'Puzzle type' })
 				.getByRole('button', { name: /^\d+×\d+ (Normal|Hard)$/ });
-			await types.nth(Math.floor(rnd() * (await types.count()))).click();
+			const type = types.nth(Math.floor(rnd() * (await types.count())));
+			if (large(await type.getAttribute('aria-label'))) await useSource('bank');
+			await type.click();
 			if (touch && (await page.getByRole('button', { name: 'Close menu' }).last().isVisible())) {
 				await menu(false);
 			}
