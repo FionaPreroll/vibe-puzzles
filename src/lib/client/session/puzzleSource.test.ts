@@ -71,6 +71,82 @@ describe('puzzle source', () => {
 		expect(decodePuzzleId(next.puzzleId).variantIndex).toBe(0);
 	});
 
+	it('prepares no puzzle while new ones come from the collection', async () => {
+		vi.mocked(bank.loadPuzzleSource).mockReturnValue('bank');
+		const source = new PuzzleSource(game);
+		source.prefetch(0);
+		expect(generate).not.toHaveBeenCalled();
+		// Once the collection has none (all played, or offline), the device makes them again.
+		for (const pick of [null, { id: ID, puzzle: { width: 1 } }]) {
+			vi.mocked(bank.pickFromBank).mockResolvedValueOnce(pick as never);
+			expect(await source.find(0, null)).toMatchObject({ source: 'local' });
+			vi.mocked(generate).mockClear();
+			source.prefetch(0);
+			expect(generate).toHaveBeenCalledTimes(1);
+			// Not for another type, whose collection may still have some.
+			source.prefetch(1);
+			expect(generate).toHaveBeenCalledTimes(1);
+		}
+		// Until it has one again.
+		vi.mocked(bank.pickFromBank).mockResolvedValueOnce({ id: ID, puzzle });
+		expect(await source.find(0, null)).toMatchObject({ source: 'bank' });
+		vi.mocked(generate).mockClear();
+		source.prefetch(0);
+		expect(generate).not.toHaveBeenCalled();
+		vi.mocked(bank.loadPuzzleSource).mockReturnValue('local');
+	});
+
+	it('keeps the prepared puzzle until a new puzzle of its type plays it', async () => {
+		vi.mocked(bank.loadPuzzleSource).mockReturnValue('mixed');
+		vi.mocked(bank.pickFromBank).mockResolvedValue({ id: ID, puzzle });
+		const random = vi.spyOn(Math, 'random');
+		const source = new PuzzleSource(game);
+		source.prefetch(0);
+		const [, , seed] = vi.mocked(generate).mock.calls[0];
+		// The next one came from the collection: the prepared one is asked for again (the
+		// generator's cache answers), not another one made.
+		random.mockReturnValueOnce(0.7);
+		expect(await source.find(0, null)).toMatchObject({ source: 'bank' });
+		source.prefetch(0);
+		expect(vi.mocked(generate).mock.calls.map(([, , s]) => s)).toEqual([seed, seed]);
+		random.mockReturnValueOnce(0.2);
+		expect(await source.find(0, null)).toMatchObject({
+			puzzleId: encodePuzzleId(0, seed),
+			source: 'local'
+		});
+		random.mockRestore();
+		vi.mocked(bank.pickFromBank).mockResolvedValue(null);
+		vi.mocked(bank.loadPuzzleSource).mockReturnValue('local');
+	});
+
+	it('plays the prepared puzzle only as its own type', async () => {
+		const source = new PuzzleSource(game);
+		source.prefetch(1);
+		const [, , seed] = vi.mocked(generate).mock.calls[0];
+		const other = await source.find(0, null);
+		expect(other.puzzleId).not.toBe(encodePuzzleId(0, seed));
+		// Another type's new puzzle replaced it.
+		expect((await source.find(1, null)).puzzleId).not.toBe(encodePuzzleId(1, seed));
+	});
+
+	it('drops a prepared puzzle that could not be made', async () => {
+		const source = new PuzzleSource(game);
+		vi.mocked(generate).mockRejectedValueOnce(new Error('boom'));
+		source.prefetch(0);
+		const [, , seed] = vi.mocked(generate).mock.calls[0];
+		await vi.waitFor(() => expect((source as unknown as { next: unknown }).next).toBeNull());
+		expect((await source.find(0, null)).puzzleId).not.toBe(encodePuzzleId(0, seed));
+		// One that failed after another type's took its place leaves that one alone.
+		let fail = (_: Error) => {};
+		vi.mocked(generate).mockImplementationOnce(() => new Promise((_, reject) => (fail = reject)));
+		source.prefetch(0);
+		source.prefetch(1);
+		const [, , kept] = vi.mocked(generate).mock.calls.at(-1)!;
+		fail(new Error('boom'));
+		await Promise.resolve();
+		expect((await source.find(1, null)).puzzleId).toBe(encodePuzzleId(1, kept));
+	});
+
 	it("plays the current period's puzzle of a special type, and prefetches none", async () => {
 		const source = new PuzzleSource(game);
 		source.prefetch(DAILY);

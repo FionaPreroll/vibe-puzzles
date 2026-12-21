@@ -12,6 +12,20 @@
 		{"id":709724716,"period":"2028-01-07","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"28239c589497553b3ac197e847389318b27e1b6888debda6cea4e55b69787eece8db62a2aad793d11852a814744d743ab26c"}},
 		{"id":978244044,"period":"2028-01-08","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"19ec41c834394eeed2d12d5d3edeb41c8a7749e1245eea643c3b595ee51a871dcea72a168847c7984ebea3b37c8b842a6484"}},
 		{"id":172944140,"period":"2028-01-09","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"8271c5861177d3bc872aa11ee239d6a145e8a863158373acb96d49b9e5e229ed3bd8c395d9ded3aaa4d934b5e138811ab8c8"}},
-		{"id":443713756,"period":"2028-01-10","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"2aa6c484621c8a51dcdd4a5a5678a4adbe5c91785d197dbbdcb91dd5e92aa2ac79bdca29aed8b92a4cc71cbb2a2a64238886"}}
+		{"id":443713756,"period":"2028-01-10","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"2aa6c484621c8a51dcdd4a5a5678a4adbe5c91785d197dbbdcb91dd5e92aa2ac79bdca29aed8b92a4cc71cbb2a2a64238886"}},
+		{"id":175271852,"period":"2028-01-11","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"488da8c431acab2358b47a5b4de176149a2a6ed686cb7db6428dbabe65ecb9ee6dae9a74554d42a8b61d2d68b4828d2124b6"}},
+		{"id":980597564,"period":"2028-01-12","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"848e12c4bca6abe8a8d8a34169b8b1aa136cd8b6977578bde5cadeeabe55429da545423a67aa3dac43ddb28941238ad55552"}},
+		{"id":712155660,"period":"2028-01-13","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"8d2c22e83c2e6a2353d882eb8db77256e9be4369bbc9abc7658d9a3eb5288e55e42c743c15be62d4187e227ba82a39588951"}},
+		{"id":443739564,"period":"2028-01-14","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"314788c4c83a7e2cdb5495d32e647314934e24742ec95775e344b947b3d39dc7ebcb82126d8d6dd2c7dd67aac62e11218289"}},
+		{"id":175297660,"period":"2028-01-15","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"1621997ad41ed4b9c2418c67a11756c68e5e47b66b5dd3e3152745dd31816e4eebddd3a16371741673e351eda4422423c3a8"}},
+		{"id":980623372,"period":"2028-01-16","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"86a28b84343b9b65cba14332d647eb598272ed14b72c31bc126b7e7be61b87416db5e6c748dee6d4a5bd788a332248344e42"}},
+		{"id":712181468,"period":"2028-01-17","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"22c1ac24d9be981eba614e1caed1328d28d3eac15baa7bd5bebb6b3dd3125aa1eda7e415e4a154662e58d17187462cd444a6"}},
+		{"id":443662140,"period":"2028-01-18","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"2963342dac3329bc1d8c6d77296d429d83d6ac7c2522bd7b7622a46b316da1b4b3dc88baeb79d318d64a48394a4934255ddc"}},
+		{"id":175220236,"period":"2028-01-19","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"46891612591a5ac631156b73bcc4552ae4e649eeccabd86a76a6dee575b2a277b29ba354acb11b69a7761c59c941231e5a44"}},
+		{"id":973407964,"period":"2028-01-20","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"1c411129a2159ba5d7129b5d5eb557421d7ec8125ed741e1d4335bd7b1368ad1a657b71add7b41428aadcba13145aa9c5a74"}},
+		{"id":168108060,"period":"2028-01-21","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"2981313da443ed782ba9a23bc447416b377d9d7222de853e637d94ab6d58515a557564844ab7d7e11e1ac451628baa5abad8"}},
+		{"id":436549964,"period":"2028-01-22","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"131e596528251627ed6aaa41adc57edbed7d5285a87ad74384a472751ba21132b79b548655ed5eb6db29d35caa21c6944628"}},
+		{"id":704991868,"period":"2028-01-23","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"91884ba6849cae4546ea1b77be91d328837b12d65a4a8bdab1bb7b77d151b69a95d1bc55a273e39421a476edb94568c24882"}},
+		{"id":973433772,"period":"2028-01-24","puzzle":{"width":10,"height":10,"wrap":false,"tiles":"18ad18728265c534a27e48e56be58a35be4d11bc844dabc734de8adbbe5c8db6d2bbe6288e7c485a6a37156d744ae7148291"}}
 	]
 }

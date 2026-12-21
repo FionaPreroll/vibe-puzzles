@@ -37,6 +37,16 @@
 		{"id":688586947,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"4842544d65bc55589d4da6d77d7b34d32cd7cb81389598328"}},
 		{"id":499187251,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"58bda314467348baae43d847b4722bebcd69e65881e26245d"}},
 		{"id":445507587,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"c881841527a694bde7e3336d78958247b32295b2cb6c5bb26"}},
-		{"id":580785859,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"4648664d886e7db85685821b7ae32abb111c825ee757e63b2"}}
+		{"id":580785859,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"4648664d886e7db85685821b7ae32abb111c825ee757e63b2"}},
+		{"id":397948227,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"118e948329a66ca1edea26ae725698ee687b7d4815eda511a"}},
+		{"id":783610243,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"2838e44d62154d5bbd7aa37e63c28e4a29497376d2615949e"}},
+		{"id":386363203,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"7deac4a57a152a8bdd411772d45714cd9776463842e265435"}},
+		{"id":884622147,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"27b6cc1912b66d77c74c15b61522147adbe63567142ab3268"}},
+		{"id":122079811,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"a8e8c32e3cd68d1753b212ac551488deebe2aee7629228ecc"}},
+		{"id":152970419,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"724912467a92541b61b76a7ddd23255d151e647e738c12793"}},
+		{"id":817758083,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"72226428863745c9e5b73a1e77a8eadab928dda5a8d358443"}},
+		{"id":424056259,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"1bebb55591473522327a1b3eab1d252677738ed15628494c4"}},
+		{"id":825617267,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"182cedc267e1ca23a3259c83b2db64cb5d544aee58125ab6b"}},
+		{"id":503808275,"puzzle":{"width":7,"height":7,"wrap":true,"tiles":"1b15152151384261a47ae14bb6c265abbb8ae5ee1ab72e7c6"}}
 	]
 }
