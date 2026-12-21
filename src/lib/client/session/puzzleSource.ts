@@ -31,8 +31,10 @@ export interface FoundPuzzle<P> {
  * local puzzle is generated ahead in the background (`prefetch`).
  */
 export class PuzzleSource<P extends BasePuzzle> {
-	/** Seed of the puzzle `prefetch` prepared. */
-	private nextSeed: number | null = null;
+	/** The puzzle `prefetch` prepared, until a new puzzle of its type plays it. */
+	private next: { variantIndex: number; seed: number } | null = null;
+	/** Types whose collection had no new puzzle the last time (all played, or offline). */
+	private readonly bankEmpty = new Set<number>();
 
 	constructor(private readonly game: Pick<GameLogic<P>, 'id' | 'variants' | 'isValidPuzzle'>) {}
 
@@ -65,11 +67,21 @@ export class PuzzleSource<P extends BasePuzzle> {
 		return { puzzle, puzzleId: id, ticket: null, startedAt, source: 'local' };
 	}
 
-	/** Generate the next puzzle of a regular type in the background. */
+	/**
+	 * Generate the next puzzle of a regular type in the background, if the next "New puzzle" may
+	 * be made on the device. Not while it comes from the collection: a big puzzle keeps the device
+	 * busy for seconds, for nothing. One puzzle ahead: one not played yet (because the last came
+	 * from the collection) is kept instead of making another.
+	 */
 	prefetch(variantIndex: number) {
 		if (this.game.variants[variantIndex].special) return;
-		this.nextSeed = randomSeed();
-		generate(this.game.id, variantIndex, this.nextSeed).catch(() => undefined);
+		if (loadPuzzleSource() === 'bank' && !this.bankEmpty.has(variantIndex)) return;
+		if (this.next?.variantIndex !== variantIndex) this.next = { variantIndex, seed: randomSeed() };
+		const next = this.next;
+		// A puzzle that could not be made is not tried again.
+		generate(this.game.id, variantIndex, next.seed).catch(() => {
+			if (this.next === next) this.next = null;
+		});
 	}
 
 	/** The next local puzzle: the current special, the prefetched or a random one. */
@@ -81,8 +93,8 @@ export class PuzzleSource<P extends BasePuzzle> {
 				specialSeed(this.game.id, v.special, periodKey(v.special))
 			);
 		}
-		const seed = this.nextSeed ?? randomSeed();
-		this.nextSeed = null;
+		const seed = this.next?.variantIndex === variantIndex ? this.next.seed : randomSeed();
+		this.next = null;
 		return encodePuzzleId(variantIndex, seed);
 	}
 
@@ -93,9 +105,11 @@ export class PuzzleSource<P extends BasePuzzle> {
 		if (v.special || source === 'local') return null;
 		if (source === 'mixed' && Math.random() < 0.5) return null;
 		const pick = await pickFromBank<P>(this.game.id, v.key);
-		return pick && this.game.isValidPuzzle(pick.puzzle, v)
-			? { puzzleId: pick.id, puzzle: pick.puzzle }
-			: null;
+		const found = pick && this.game.isValidPuzzle(pick.puzzle, v);
+		// Without one, new puzzles of the type are made here, so `prefetch` prepares them again.
+		if (found) this.bankEmpty.delete(variantIndex);
+		else this.bankEmpty.add(variantIndex);
+		return found ? { puzzleId: pick.id, puzzle: pick.puzzle } : null;
 	}
 
 	/** Ask the server for a puzzle; null (play locally, unranked) if it does not issue them. */
