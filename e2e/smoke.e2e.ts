@@ -190,6 +190,17 @@ test('a collection file cached by an older version is replaced before a puzzle i
 	const ids = (JSON.parse(readFileSync(`static${path}`, 'utf8')).puzzles as { id: number }[]).map(
 		(p) => p.id
 	);
+	// A pick starts at the chunk of a random position. With the puzzles of the later chunks played,
+	// it always ends in this one, however far the collection grows.
+	const later = (
+		JSON.parse(readFileSync('static/puzzles/pixels/5n/index.json', 'utf8')).chunks as number[][]
+	)
+		.slice(1)
+		.flat();
+	await page.evaluate(
+		(later) => localStorage.setItem('vp:bankPlayed:pixels:5n', JSON.stringify(later)),
+		later
+	);
 	// What an older version cached: a puzzle this collection took out.
 	const old = {
 		version: 2,
